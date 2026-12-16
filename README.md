@@ -123,6 +123,8 @@ claude plugin update storage-cleanup@storage-cleanup
 <details>
 <summary><b>Codex</b></summary>
 
+![Installing for Codex: git clone, link the skill into ~/.agents/skills, then typing $storage-cleanup in Codex](assets/install-codex.gif)
+
 Codex reads skills from `~/.agents/skills`. Clone the repo and link the skill folder there, so a `git pull` later updates it:
 
 ```bash
