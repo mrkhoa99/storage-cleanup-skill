@@ -81,9 +81,10 @@ Or just ask in your own words, like the prompt above. The skill starts by itself
 
 ## Install
 
-Works with [Claude Code](#claude-code) and [Codex](#codex). Both use the same skill folder, so they get the same scans and the same report.
+Works with Claude Code and Codex. Both use the same skill folder, so they get the same scans and the same report. Click your tool to open its guide.
 
-### Claude Code
+<details>
+<summary><b>Claude Code</b></summary>
 
 ![Installing: claude plugin marketplace add, claude plugin install, then typing /storage-cleanup in Claude Code](assets/install-claude-code.gif)
 
@@ -117,7 +118,10 @@ claude plugin marketplace update storage-cleanup
 claude plugin update storage-cleanup@storage-cleanup
 ```
 
-### Codex
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
 
 Codex reads skills from `~/.agents/skills`. Clone the repo and link the skill folder there, so a `git pull` later updates it:
 
@@ -132,6 +136,8 @@ On Windows, copy `skills\storage-cleanup` into `%USERPROFILE%\.agents\skills\` i
 Restart Codex, then type `$storage-cleanup` (or `$storage-cleanup dev`), pick it from `/skills`, or just ask about your disk space. Recent Codex versions hide skill descriptions from the model by default, so starting it with `$storage-cleanup` is the most reliable way.
 
 To update: `git -C ~/storage-cleanup-skill pull`.
+
+</details>
 
 ## Run a scan yourself
 
