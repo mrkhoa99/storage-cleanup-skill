@@ -3,14 +3,14 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = sys.argv[1]
-W, ROWS = 940, 24
-FONT = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 15)
-BOLD = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 15, index=1)
-LH, PAD, TOP = 22, 22, 44
+W, ROWS = 960, 27
+FONT = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 14)
+BOLD = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 14, index=1)
+LH, PAD, TOP = 20, 22, 44
 H = TOP + ROWS * LH + PAD
 
 BG, BAR = (24, 26, 33), (40, 43, 52)
-FG, DIM = (220, 223, 228), (128, 134, 148)
+FG, DIM, NOTE = (220, 223, 228), (128, 134, 148), (178, 183, 194)
 GREEN, YELLOW, BLUE, ORANGE, CYAN = (126, 211, 133), (235, 200, 110), (120, 170, 255), (232, 145, 95), (110, 205, 215)
 
 COMMAND = "/storage-cleanup"
@@ -31,6 +31,29 @@ def L(*segs):
     return out
 
 
+BOX = set("─│┌┬┐├┼┤└┴┘")
+LEFT, RIGHT = set("─┬┼┴┐┤┘"), set("─┬┼┴┌├└")
+UP, DOWN = set("│├┼┤└┴┘"), set("│├┼┤┌┬┐")
+
+
+def draw_box(d, text, x, y, color):
+    """Draw box-drawing characters as lines so borders join across rows."""
+    cw = d.textlength("─", font=FONT)
+    ym = y + LH // 2
+    for c in text:
+        xm = x + cw / 2
+        if c in LEFT:
+            d.line([(x, ym), (xm, ym)], fill=color)
+        if c in RIGHT:
+            d.line([(xm, ym), (x + cw, ym)], fill=color)
+        if c in UP:
+            d.line([(xm, y), (xm, ym)], fill=color)
+        if c in DOWN:
+            d.line([(xm, ym), (xm, y + LH)], fill=color)
+        x += cw
+    return x
+
+
 def render(cursor=False):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
@@ -44,6 +67,9 @@ def render(cursor=False):
         x = PAD
         for text, color, bold in line:
             f = BOLD if bold else FONT
+            if text and set(text) <= BOX:
+                x = draw_box(d, text, x, y, color)
+                continue
             d.text((x, y), text, font=f, fill=color)
             x += d.textlength(text, font=f)
         if cursor and i == len(visible) - 1:
@@ -91,26 +117,53 @@ lines[-1] = L(("● ", GREEN), ("Scan finished. Nothing was deleted.", DIM))
 snap(500)
 add([])
 
-# 3. Recommendations
-add(L(("Free: ", DIM), ("143 GB", ORANGE, True), (" of 926 GB", DIM)), 400)
+# 3. Recommendations, as the bordered tables Claude Code draws
+WIDTHS = (2, 44, 6, 40)
+
+
+def border(left, mid, right):
+    return [(left + mid.join("─" * (w + 2) for w in WIDTHS) + right, DIM, False)]
+
+
+def cells(values, styles):
+    out = [("│", DIM, False)]
+    for v, w, (color, bold) in zip(values, WIDTHS, styles):
+        out += [(" " + v.ljust(w) + " ", color, bold), ("│", DIM, False)]
+    return out
+
+
+HEAD = [(FG, True)] * 4
+BODY = [(DIM, False), (FG, False), (YELLOW, True), (NOTE, False)]
+
+
+def table(title, color, rows):
+    add([(title, color, True)], 350)
+    add(border("┌", "┬", "┐"), 90)
+    add(cells(("#", "Item", "Size", "Notes"), HEAD), 90)
+    add(border("├", "┼", "┤"), 90)
+    for r in rows:
+        assert all(len(v) <= w for v, w in zip(r, WIDTHS)), r
+        add(cells(r, BODY), 230)
+    add(border("└", "┴", "┘"), 120)
+
+
+add(L(("Free: ", DIM), ("143 GB", ORANGE, True), (" of 926 GB (85% used)", DIM)), 400)
 add([])
-add(L(("SAFE TO DELETE", GREEN, True), ("  rebuilds itself or nothing uses it", DIM)), 300)
-rows = [
-    ("1", "Unused simulator runtimes (iOS 17)", "31 GB", "no simulators use them"),
-    ("2", "iPad restore file (.ipsw)", "9.8 GB", "re-downloads if needed"),
-    ("3", "Old iOS DeviceSupport (27.0 beta)", "6 GB", "phone now runs 27.2.1"),
-    ("4", "JetBrains caches", "18 GB", "rebuilt when IDE opens"),
-    ("5", "Gradle caches", "7.3 GB", "re-downloads on build"),
-    ("6", "Flutter build folders", "27 GB", "rebuilt; release files kept"),
-]
-for n, what, size, why in rows:
-    add(L((f"  {n}. ", DIM), f"{what:<36}", (f"{size:>7}  ", YELLOW, True), (why, DIM)), 220)
+table("Safe to delete: rebuilds itself or nothing uses it (about 99 GB)", GREEN, [
+    ("1", "Simulator runtimes iOS 17.x + watchOS 11.2", "~31 GB", "No simulators use them. 18.2, 26.5 stay"),
+    ("2", "iPad restore file .ipsw (~/Library/iTunes)", "9.8 GB", "Apple re-downloads it if ever needed"),
+    ("3", "iOS DeviceSupport for 27.0 beta", "~6 GB", "Phone runs 27.2.1; those files stay"),
+    ("4", "JetBrains caches (~/Library/Caches)", "18 GB", "Rebuilt; IDEs re-index once"),
+    ("5", "Gradle caches (~/.gradle/caches)", "7.3 GB", "Re-downloaded; gradle.properties stays"),
+    ("6", "Flutter build/ and .dart_tool/", "27 GB", "Rebuilt; .aab/.ipa release files kept"),
+])
 add([])
-add(L(("YOUR CALL", ORANGE, True), ("  may hold something you want", DIM)), 300)
-add(L(("  7. ", DIM), f"{'Downloads/old-macbook-backup.zip':<36}", (f"{'7.9 GB':>7}  ", YELLOW, True), ("modified 10 Sep", DIM)), 220)
-add(L(("  8. ", DIM), f"{'5 old git worktrees':<36}", (f"{'~3 GB':>7}  ", YELLOW, True), ("merged, no unsaved work", DIM)), 220)
+table("Your call: may hold something you want (about 11 GB)", ORANGE, [
+    ("7", "~/Downloads/old-macbook-backup.zip", "7.9 GB", "Old Mac backup, modified 10 Sep"),
+    ("8", "5 old git worktrees", "~3 GB", "Merged, no unsaved work; branches stay"),
+])
 add([])
-add(L(("Reply with the numbers to delete.", FG, True)), 2600)
+add(L(("Deleting all the safe items frees about 99 GB. Reply with the numbers to delete.", FG, True)), 4200)
 
 # 4. The user picks
 add([])
