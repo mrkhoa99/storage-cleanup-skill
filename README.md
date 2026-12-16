@@ -164,7 +164,7 @@ Modes: `quick`, `large`, `apps`, `dev`, `system`, `all`. Change the large-file t
 | Tool | Tested |
 |---|---|
 | Claude Code | ✅ install, update and `/storage-cleanup` |
-| Codex | ⚠️ follows OpenAI's documented skill format; not yet tested in Codex |
+| Codex | ✅ `$storage-cleanup large` on macOS (Codex CLI 0.178): skill found, mode read, report in tables, nothing deleted |
 
 Issues and pull requests are welcome, especially for paths this misses on your machine.
 
