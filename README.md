@@ -53,14 +53,14 @@ On my Mac that one prompt took free space from **143 GB to 263 GB**.
 In Claude Code:
 
 ```
-/plugin marketplace add YOUR-GITHUB-USERNAME/storage-cleanup-skill
+/plugin marketplace add mrkhoa99/storage-cleanup-skill
 /plugin install storage-cleanup@storage-cleanup
 ```
 
 Or copy the skill folder by hand:
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/storage-cleanup-skill
+git clone https://github.com/mrkhoa99/storage-cleanup-skill
 cp -r storage-cleanup-skill/skills/storage-cleanup ~/.claude/skills/
 ```
 
