@@ -97,6 +97,10 @@ Rules for the report:
 - After the tables, list in one or two lines what you checked and are leaving alone on purpose (databases, Docker volumes, system files), so the user knows they were not missed.
 - If some checks could not run (a command was blocked, no admin rights), say which, and which rows that affects.
 
+Then add this warning, as its own paragraph, every time:
+
+> ⚠️ **Review each row before you reply.** Deleting is permanent: files do not go to the Trash and cannot be recovered. For anything under "Your call" you can reply "back up 5" to compress it into a backup first, or "trash 5" to move it to the Trash instead.
+
 Then stop and wait. Do not delete anything in the same turn as the report.
 
 ## 4. Check before deleting
@@ -117,6 +121,26 @@ Use the method in the platform reference for each kind of item: the tool's own c
 - Run commands that need admin (`sudo`, an elevated PowerShell) only if the user approves; otherwise give them the exact command to run.
 - Never use wildcards that reach outside the folder you mean to clean. Quote every path.
 - Delete exactly what was approved: nothing extra "while you're there".
+
+### Personal files: back up or trash instead of deleting
+
+Rows under **Safe** are deleted for good with the tool's command. Rows under **Your call** are personal or irreplaceable, so do what the user's reply asks:
+
+| Reply | What to do |
+|---|---|
+| "back up 5" | Compress it into a backup, check the backup, then ask whether to delete the original. |
+| "trash 5" | Move it to the Trash / Recycle Bin (macOS: Finder via `osascript`, Ubuntu: `gio trash`, Windows: `Microsoft.VisualBasic.FileIO.FileSystem` with `SendToRecycleBin`). Say that the space only comes back when the Trash is emptied. |
+| "5" or "delete 5" | Delete it for good, after the checks in step 4. |
+
+When backing up:
+
+1. **Ask where the backup goes**, and recommend an external drive or a cloud-synced folder. A backup on the same disk only saves what compression saves.
+2. **Say first how much it will shrink.** Files that are already compressed (`.zip`, `.gz`, `.dmg`, `.iso`, `.ipsw`, videos, photos, most app bundles) barely shrink: for those, compressing is pointless, so suggest moving them to the external drive instead. Text, SQL dumps, logs, source folders and `.jsonl` data usually shrink to a fifth or less.
+3. **Compress**: `tar -czf <dest>/<name>-<YYYY-MM-DD>.tar.gz -C <parent> <name>` (macOS, Ubuntu, and Windows 10+ which ships `tar.exe`). Do not use `Compress-Archive` on Windows PowerShell 5.1 for anything over 2 GB.
+4. **Check the backup** before touching the original: `tar -tzf <archive> > /dev/null` must succeed, and the archive must not be empty. If the check fails, keep the original and say so.
+5. **Report** the backup's path and size against the original's, then ask: "Delete the original now?" Delete it only on a yes.
+
+Never put a backup inside a folder this cleanup is deleting, and never overwrite an existing file with the same name.
 
 ## 6. Report and repair
 

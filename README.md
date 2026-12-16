@@ -2,6 +2,9 @@
 
 A Claude Code skill **for developers**: it finds the disk space your dev tools quietly eat (Xcode and simulators, Android, Docker, `node_modules`, Gradle, JetBrains, package caches, build folders) and cleans it up safely on **macOS, Windows and Ubuntu**.
 
+> [!WARNING]
+> **This skill deletes files, and deleting is permanent.** Review every row of the report before you reply with numbers: approved items are deleted for good, not moved to the Trash. For anything personal, reply "back up 5" to compress it into a backup first, or "trash 5" to move it to the Trash. Keep a recent backup of your computer (Time Machine, File History, or similar) before any big cleanup. You use it at your own risk; see the [license](LICENSE).
+
 ## Who it's for
 
 Developers whose disk keeps filling up from builds, SDKs, emulators and containers. It knows which of those rebuild themselves, which ones nothing uses any more, and what to check before deleting: running builds, uncommitted git work, release files in build folders, Docker volumes. It also checks the usual non-developer spots (Downloads, trash, big apps), but developer tools are where it saves the most.
@@ -36,7 +39,7 @@ On my Mac that one prompt took free space from **143 GB to 263 GB**.
    | 4 | `~/Downloads/old-macbook-backup.zip` | 7.9 GB | Looks like a backup of an old Mac, modified 10 Sep. Gone for good if deleted. |
 
    > Reply with the numbers to delete, e.g. "1, 2, 3".
-3. **Waits** for you to pick. Nothing is deleted until you reply.
+3. **Waits** for you to pick. Nothing is deleted until you reply. For personal files you can ask for a compressed backup (`back up 5`) or the Trash (`trash 5`) instead of deleting.
 4. **Checks** each pick right before deleting: running builds, uncommitted git work, release files inside build folders.
 5. **Deletes** with each tool's own command where one exists (`xcrun simctl runtime delete`, `apt-get clean`, `winget uninstall`, `docker builder prune`).
 6. **Repairs** what a cleanup can break, such as Xcode packages after a Flutter build folder is removed, and shows free space before and after.
