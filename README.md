@@ -1,6 +1,6 @@
 # storage-cleanup
 
-A Claude Code skill **for developers**: it finds the disk space your dev tools quietly eat (Xcode and simulators, Android, Docker, `node_modules`, Gradle, JetBrains, package caches, build folders) and cleans it up safely on **macOS, Windows and Ubuntu**.
+An AI agent skill **for developers**, for **Claude Code** and **Codex**. It finds the disk space your dev tools quietly eat (Xcode and simulators, Android, Docker, `node_modules`, Gradle, JetBrains, package caches, build folders) and cleans it up safely on **macOS, Windows and Ubuntu**.
 
 > [!WARNING]
 > **This skill deletes files, and deleting is permanent.** Review every row of the report before you reply with numbers: approved items are deleted for good, not moved to the Trash. For anything personal, reply "back up 5" to compress it into a backup first, or "trash 5" to move it to the Trash. Keep a recent backup of your computer (Time Machine, File History, or similar) before any big cleanup. You use it at your own risk; see the [license](LICENSE).
@@ -46,7 +46,7 @@ On my Mac that one prompt took free space from **143 GB to 263 GB**.
 
 ## Usage
 
-Type the command:
+In Claude Code, type the command:
 
 ```
 /storage-cleanup            full report (same as "all")
@@ -56,6 +56,8 @@ Type the command:
 /storage-cleanup apps       installed programs by size
 /storage-cleanup system     logs, temp files, trash, old updates
 ```
+
+In Codex, type `$storage-cleanup` instead, with the same modes: `$storage-cleanup dev`.
 
 Or just ask in your own words, like the prompt above. The skill starts by itself.
 
@@ -78,6 +80,8 @@ Or just ask in your own words, like the prompt above. The skill starts by itself
 - Run `sudo` or admin commands without asking. If you'd rather run them yourself, it gives you the exact command.
 
 ## Install
+
+Works with [Claude Code](#claude-code) and [Codex](#codex). Both use the same skill folder, so they get the same scans and the same report.
 
 ### Claude Code
 
@@ -131,7 +135,7 @@ To update: `git -C ~/storage-cleanup-skill pull`.
 
 ## Run a scan yourself
 
-The scan scripts also work on their own, without Claude:
+The scan scripts also work on their own, without an AI tool:
 
 ```bash
 bash skills/storage-cleanup/scripts/scan_macos.sh quick      # macOS
