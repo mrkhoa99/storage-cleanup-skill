@@ -1,6 +1,10 @@
 # storage-cleanup
 
-A Claude Code skill that finds what is filling your disk and cleans it up safely, on **macOS, Windows and Ubuntu**.
+A Claude Code skill **for developers**: it finds the disk space your dev tools quietly eat (Xcode and simulators, Android, Docker, `node_modules`, Gradle, JetBrains, package caches, build folders) and cleans it up safely on **macOS, Windows and Ubuntu**.
+
+## Who it's for
+
+Developers whose disk keeps filling up from builds, SDKs, emulators and containers. It knows which of those rebuild themselves, which ones nothing uses any more, and what to check before deleting: running builds, uncommitted git work, release files in build folders, Docker volumes. It also checks the usual non-developer spots (Downloads, trash, big apps), but developer tools are where it saves the most.
 
 You don't need special words. Just ask:
 
@@ -38,11 +42,11 @@ On my Mac that one prompt took free space from **143 GB to 263 GB**.
 
 | Option | You can ask for |
 |---|---|
-| Quick scan | "What's using my space?" |
+| Developer caches | Xcode DerivedData, simulator runtimes and devices, DeviceSupport, Android SDK images and emulators, Docker, WSL disks, npm/yarn/pnpm/bun, Gradle, Maven, CocoaPods, SwiftPM, pip/uv, Go, Cargo, JetBrains, Playwright, `node_modules`, `.venv`, `build` and `target` folders |
 | Largest files | "Show me the biggest files on my computer" |
 | Heavy programs | "Which apps are taking the most space?" |
-| Developer caches | Xcode, simulators, Android, Docker, npm/yarn/pnpm, Gradle, JetBrains, pip, Go, Cargo |
-| System leftovers | Logs, temp files, trash, old updates, installers in Downloads, old kernels and snaps (Linux), Windows Update cache (Windows) |
+| System leftovers | Logs, temp files, trash, installers in Downloads, old kernels and snaps (Linux), Windows Update cache (Windows) |
+| Quick scan | "What's using my space?" |
 | Full report | All of the above |
 
 ## What it never does

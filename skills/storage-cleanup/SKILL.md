@@ -1,6 +1,6 @@
 ---
 name: storage-cleanup
-description: Finds what is filling up the disk on macOS, Windows or Ubuntu and recommends what is safe to delete, then deletes only what the user approves. Use when the user says their storage is full or growing, asks to free up disk space, find big or large files, find heavy or unused programs, clean caches, or "remove unnecessary files" on their computer.
+description: Frees disk space on a developer's machine (macOS, Windows or Ubuntu). Finds what is filling the disk, with deep knowledge of developer tools (Xcode DerivedData and simulators, Android SDK and emulators, Docker and WSL disks, node_modules, Gradle, JetBrains, package caches, build folders), recommends what is safe to delete, then deletes only what the user approves. Use when the user says their storage is full or growing, asks to free up disk space, find big or large files, find heavy or unused programs, clean caches or build folders, or "remove unnecessary files".
 ---
 
 # Storage cleanup

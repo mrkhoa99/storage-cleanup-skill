@@ -1,8 +1,22 @@
 {
   "name": "storage-cleanup",
   "version": "0.1.0",
-  "description": "Find what is filling your disk on macOS, Windows or Ubuntu, get a numbered list of what is safe to delete, and delete only what you approve.",
-  "author": { "name": "Khoa Truong" },
+  "description": "For developers: free the disk space Xcode, simulators, Android, Docker, node_modules, Gradle and other dev tools eat on macOS, Windows or Ubuntu. Scan, get a numbered list of what's safe to delete, delete only what you approve.",
+  "author": {
+    "name": "Khoa Truong"
+  },
   "license": "MIT",
-  "keywords": ["storage", "disk", "cleanup", "macos", "windows", "ubuntu", "developer-tools"]
+  "keywords": [
+    "storage",
+    "disk",
+    "cleanup",
+    "macos",
+    "windows",
+    "ubuntu",
+    "developer-tools",
+    "xcode",
+    "docker",
+    "node-modules",
+    "gradle"
+  ]
 }
