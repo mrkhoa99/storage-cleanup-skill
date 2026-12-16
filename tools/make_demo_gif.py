@@ -1,4 +1,4 @@
-"""Render the README demo GIF: a replay of the real cleanup session (numbers from it, paths generic)."""
+"""Render the README demo GIF: /storage-cleanup replaying the real cleanup session (items, sizes and result from it; paths generic)."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -13,8 +13,8 @@ BG, BAR = (24, 26, 33), (40, 43, 52)
 FG, DIM = (220, 223, 228), (128, 134, 148)
 GREEN, YELLOW, BLUE, ORANGE, CYAN = (126, 211, 133), (235, 200, 110), (120, 170, 255), (232, 145, 95), (110, 205, 215)
 
-PROMPT1 = "My Macbook storage is increasing recently. Can you check big size"
-PROMPT2 = "files and remove the unnessary files?"
+COMMAND = "/storage-cleanup"
+HINT = "  [quick | large | apps | dev | system | all]"
 REPLY = "1, 2, 3, 4, 5, 6, 8"
 
 frames, durations = [], []
@@ -70,20 +70,22 @@ def add(line, ms=160):
     snap(ms)
 
 
-# 1. The prompt
+# 1. The command, with the argument hint Claude Code shows while typing
 lines.append([])
 snap(700, cursor=False)
 lines.pop()
-type_line([("> ", BLUE, True)], PROMPT1)
-type_line([("  ", FG, False)], PROMPT2)
-snap(500)
+type_line([("> ", BLUE, True)], COMMAND, color=CYAN, per=90, chunk=1)
+lines[-1] = [("> ", BLUE, True), (COMMAND, CYAN, True), (HINT, DIM, False)]
+snap(1400, cursor=False)
+lines[-1] = [("> ", BLUE, True), (COMMAND, CYAN, True)]
+snap(400)
 add([])
 
 # 2. Read-only scan
 for i, dots in enumerate([".", "..", "...", "....", ".....", "......"]):
     if i:
         lines.pop()
-    lines.append(L(("● ", CYAN), ("Scanning your disk (read-only)" + dots, DIM)))
+    lines.append(L(("● ", CYAN), ("Full scan: large files, apps, dev caches, system (read-only)" + dots, DIM)))
     snap(260)
 lines[-1] = L(("● ", GREEN), ("Scan finished. Nothing was deleted.", DIM))
 snap(500)

@@ -12,9 +12,9 @@ You don't need special words. Just ask:
 
 On my Mac that one prompt took free space from **143 GB to 263 GB**.
 
-![Demo: the prompt, a numbered list of what is safe to delete, the reply "1, 2, 3, 4, 5, 6, 8", safety checks, and free space going from 143 GB to 263 GB](assets/demo.gif)
+![Demo: typing /storage-cleanup, a numbered list of what is safe to delete, the reply "1, 2, 3, 4, 5, 6, 8", safety checks, and free space going from 143 GB to 263 GB](assets/demo.gif)
 
-<sub>A replay of that real session: the items, sizes and result are from it; paths are shortened.</sub>
+<sub>A replay of that real session, started with the <code>/storage-cleanup</code> command: the items, sizes and result are from it; paths are shortened.</sub>
 
 ## What it does
 
