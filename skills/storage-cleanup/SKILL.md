@@ -1,6 +1,7 @@
 ---
 name: storage-cleanup
 description: Frees disk space on a developer's machine (macOS, Windows or Ubuntu). Finds what is filling the disk, with deep knowledge of developer tools (Xcode DerivedData and simulators, Android SDK and emulators, Docker and WSL disks, node_modules, Gradle, JetBrains, package caches, build folders), recommends what is safe to delete, then deletes only what the user approves. Use when the user says their storage is full or growing, asks to free up disk space, find big or large files, find heavy or unused programs, clean caches or build folders, or "remove unnecessary files".
+argument-hint: "[quick | large | apps | dev | system | all]"
 ---
 
 # Storage cleanup
@@ -28,8 +29,12 @@ The scan scripts live in `scripts/` next to this file. Each one takes a mode:
 | `system` | Logs, temp files, trash, old updates and installers, local snapshots. |
 | `all` | Everything above. |
 
-Choose from the request; do not ask first:
+Arguments given with the `/storage-cleanup` command: `$ARGUMENTS`
 
+Choose the mode; do not ask first:
+
+- `/storage-cleanup` with a mode name (`quick`, `large`, `apps`, `dev`, `system`, `all`) → that mode. Other words after the command count as a request, e.g. `/storage-cleanup biggest files` → `large`.
+- `/storage-cleanup` with nothing after it → `all`.
 - A general request ("my storage is full", "remove unnecessary files") → `all`.
 - "Biggest files" → `large`. "Heavy programs", "apps I don't use" → `apps`. Developer caches → `dev`.
 
@@ -68,6 +73,7 @@ Rules for the list:
 - Give a reason for every item: why it is unnecessary, and what happens if it is deleted (rebuilds on next build, re-downloads when needed, gone for good).
 - **Safe** means regenerated automatically or provably unused. Everything personal, irreplaceable, or that you are unsure about goes under **Your call**.
 - Programs are only ever offered for uninstall, never as folders to delete.
+- A file's date does not tell you whether it is used for virtual disks and VM images (`Docker.raw`, `*.vhdx`, `*.qcow2`, UTM/Parallels/VMware bundles, Android emulator images): their modified date often stays old while they are in use. Check the tool itself before calling one unused (`docker ps -a` / `docker system df`, `wsl -l -v`, the VM app). If you cannot check, say so and do not guess an age.
 - Leave out anything under 100 MB unless the user asked for detail.
 - Mention items you checked and are leaving alone on purpose (databases, Docker volumes, system files) in one short line so the user knows they were not missed.
 - End with the total that the safe group would free, and the question.

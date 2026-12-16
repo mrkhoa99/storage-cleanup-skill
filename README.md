@@ -38,6 +38,21 @@ On my Mac that one prompt took free space from **143 GB to 263 GB**.
 5. **Deletes** with each tool's own command where one exists (`xcrun simctl runtime delete`, `apt-get clean`, `winget uninstall`, `docker builder prune`).
 6. **Repairs** what a cleanup can break, such as Xcode packages after a Flutter build folder is removed, and shows free space before and after.
 
+## Usage
+
+Type the command:
+
+```
+/storage-cleanup            full report (same as "all")
+/storage-cleanup quick      fast summary of the usual heavy spots
+/storage-cleanup dev        developer caches and build folders only
+/storage-cleanup large      biggest files on the disk
+/storage-cleanup apps       installed programs by size
+/storage-cleanup system     logs, temp files, trash, old updates
+```
+
+Or just ask in your own words, like the prompt above. The skill starts by itself.
+
 ## What it looks at
 
 | Option | You can ask for |
