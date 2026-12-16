@@ -1,0 +1,5 @@
+# Optional display settings for Codex and the ChatGPT desktop app.
+interface:
+  display_name: "Storage cleanup"
+  short_description: "Find what fills your disk and delete only what you approve"
+  default_prompt: "My disk is filling up. Check what is using the space and recommend what is safe to delete."

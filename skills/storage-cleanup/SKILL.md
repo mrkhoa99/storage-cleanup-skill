@@ -31,10 +31,12 @@ The scan scripts live in `scripts/` next to this file. Each one takes a mode:
 
 Arguments given with the `/storage-cleanup` command: `$ARGUMENTS`
 
+(Claude Code fills that in. In Codex the skill is started with `$storage-cleanup`, and the line above may still show the unfilled placeholder (a dollar sign and the word ARGUMENTS): then read the mode from the words the user typed after the skill name.)
+
 Choose the mode; do not ask first:
 
-- `/storage-cleanup` with a mode name (`quick`, `large`, `apps`, `dev`, `system`, `all`) → that mode. Other words after the command count as a request, e.g. `/storage-cleanup biggest files` → `large`.
-- `/storage-cleanup` with nothing after it → `all`.
+- The skill started with a mode name after it (`/storage-cleanup dev`, `$storage-cleanup dev`; modes: `quick`, `large`, `apps`, `dev`, `system`, `all`) → that mode. Other words after the name count as a request, e.g. `/storage-cleanup biggest files` → `large`.
+- The skill started with nothing after it → `all`.
 - A general request ("my storage is full", "remove unnecessary files") → `all`.
 - "Biggest files" → `large`. "Heavy programs", "apps I don't use" → `apps`. Developer caches → `dev`.
 

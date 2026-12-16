@@ -113,6 +113,22 @@ claude plugin marketplace update storage-cleanup
 claude plugin update storage-cleanup@storage-cleanup
 ```
 
+### Codex
+
+Codex reads skills from `~/.agents/skills`. Clone the repo and link the skill folder there, so a `git pull` later updates it:
+
+```bash
+git clone https://github.com/mrkhoa99/storage-cleanup-skill ~/storage-cleanup-skill
+mkdir -p ~/.agents/skills
+ln -s ~/storage-cleanup-skill/skills/storage-cleanup ~/.agents/skills/storage-cleanup
+```
+
+On Windows, copy `skills\storage-cleanup` into `%USERPROFILE%\.agents\skills\` instead.
+
+Restart Codex, then type `$storage-cleanup` (or `$storage-cleanup dev`), pick it from `/skills`, or just ask about your disk space. Recent Codex versions hide skill descriptions from the model by default, so starting it with `$storage-cleanup` is the most reliable way.
+
+To update: `git -C ~/storage-cleanup-skill pull`.
+
 ## Run a scan yourself
 
 The scan scripts also work on their own, without Claude:
@@ -134,6 +150,11 @@ Modes: `quick`, `large`, `apps`, `dev`, `system`, `all`. Change the large-file t
 | macOS (Apple Silicon) | ✅ on a real machine |
 | Ubuntu 24.04 | ✅ in Docker |
 | Windows 10/11 | ⚠️ script logic tested in PowerShell on Linux; registry, disk and Store-app parts need a real Windows test |
+
+| Tool | Tested |
+|---|---|
+| Claude Code | ✅ install, update and `/storage-cleanup` |
+| Codex | ⚠️ follows OpenAI's documented skill format; not yet tested in Codex |
 
 Issues and pull requests are welcome, especially for paths this misses on your machine.
 
