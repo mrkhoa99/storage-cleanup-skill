@@ -79,18 +79,38 @@ Or just ask in your own words, like the prompt above. The skill starts by itself
 
 ## Install
 
-In Claude Code:
+### Claude Code
+
+![Installing: claude plugin marketplace add, claude plugin install, then typing /storage-cleanup in Claude Code](assets/install-claude-code.gif)
+
+From your terminal:
+
+```bash
+claude plugin marketplace add mrkhoa99/storage-cleanup-skill
+claude plugin install storage-cleanup@storage-cleanup
+```
+
+Or inside Claude Code:
 
 ```
 /plugin marketplace add mrkhoa99/storage-cleanup-skill
 /plugin install storage-cleanup@storage-cleanup
 ```
 
+Then type `/storage-cleanup`, or just ask about your disk space.
+
 Or copy the skill folder by hand:
 
 ```bash
 git clone https://github.com/mrkhoa99/storage-cleanup-skill
 cp -r storage-cleanup-skill/skills/storage-cleanup ~/.claude/skills/
+```
+
+To update later:
+
+```bash
+claude plugin marketplace update storage-cleanup
+claude plugin update storage-cleanup@storage-cleanup
 ```
 
 ## Run a scan yourself

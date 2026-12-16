@@ -1,6 +1,6 @@
 {
   "name": "storage-cleanup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "For developers: free the disk space Xcode, simulators, Android, Docker, node_modules, Gradle and other dev tools eat on macOS, Windows or Ubuntu. Scan, get a numbered list of what's safe to delete, delete only what you approve.",
   "author": {
     "name": "Khoa Truong"
