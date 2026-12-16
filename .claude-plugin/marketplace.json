@@ -1,0 +1,11 @@
+{
+  "name": "storage-cleanup",
+  "owner": { "name": "Khoa Truong" },
+  "plugins": [
+    {
+      "name": "storage-cleanup",
+      "source": "./",
+      "description": "Find what is filling your disk on macOS, Windows or Ubuntu and delete only what you approve."
+    }
+  ]
+}

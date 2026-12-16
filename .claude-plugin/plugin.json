@@ -1,0 +1,8 @@
+{
+  "name": "storage-cleanup",
+  "version": "0.1.0",
+  "description": "Find what is filling your disk on macOS, Windows or Ubuntu, get a numbered list of what is safe to delete, and delete only what you approve.",
+  "author": { "name": "Khoa Truong" },
+  "license": "MIT",
+  "keywords": ["storage", "disk", "cleanup", "macos", "windows", "ubuntu", "developer-tools"]
+}
