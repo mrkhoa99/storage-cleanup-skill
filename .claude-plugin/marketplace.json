@@ -1,6 +1,9 @@
 {
   "name": "storage-cleanup",
-  "owner": { "name": "Khoa Truong" },
+  "description": "Safe disk cleanup for macOS, Windows and Ubuntu: scan, recommend, delete only what you approve.",
+  "owner": {
+    "name": "Khoa Truong"
+  },
   "plugins": [
     {
       "name": "storage-cleanup",
