@@ -50,33 +50,52 @@ The scripts print what they find. They do not judge it; you do, using the platfo
 
 ## 3. Recommend
 
-Group every finding into one numbered list so the user can answer with numbers:
+Start with one line of disk status, then one table per group. Number the rows straight through all the tables (1, 2, 3, … not restarting per group) so the user can answer with numbers.
 
-```
-Free: 143 GB of 926 GB
+**Free: 143 GB of 926 GB (85% used)**
 
-✅ Safe to delete — rebuilds itself or nothing uses it (~70 GB)
-  1. Unused simulator runtimes (iOS 17.x)   31 GB   no simulators use them
-  2. JetBrains caches                       18 GB   rebuilt when the IDE opens
+**✅ Safe to delete: rebuilds itself or nothing uses it (about 70 GB)**
 
-⚠️ Your call — may hold something you want (~12 GB)
-  3. Downloads/old-backup.zip              7.9 GB   not opened since 10 Sep
+| # | Item | Size | Notes |
+|---|---|---|---|
+| 1 | Simulator runtimes iOS 17.0, 17.2, 17.4, 17.5 and watchOS 11.2 | ~31 GB | No simulators use them. iOS 18.2 (your iPhone 16) and 26.5 stay. |
+| 2 | iPad restore file (`iPad_10.2_2021_27.0…ipsw`) in `~/Library/iTunes` | 9.8 GB | Apple downloads it again if you ever need it. |
+| 3 | Xcode DerivedData (`~/Library/Developer/Xcode/DerivedData`) | 19 GB | Xcode's build cache. The next build will be slower. |
+| 4 | Old iOS DeviceSupport files for iOS 27.0 beta | ~6 GB | Your phone now runs 27.2.1, so the 27.2.1 files stay. |
 
-🐘 Heavy programs you rarely use
-  4. Android Studio                        4.1 GB   last opened 5 months ago
+**⚠️ Your call: may hold something you want (about 12 GB)**
 
-Reply with the numbers to delete, e.g. "1, 2, 4".
-```
+| # | Item | Size | Notes |
+|---|---|---|---|
+| 5 | `~/Downloads/old-macbook-backup.zip` | 7.9 GB | Looks like a backup of an old Mac, modified 10 Sep. Gone for good if deleted. |
 
-Rules for the list:
+**🐘 Heavy programs you rarely use**
 
-- Give a reason for every item: why it is unnecessary, and what happens if it is deleted (rebuilds on next build, re-downloads when needed, gone for good).
+| # | Program | Size | Notes |
+|---|---|---|---|
+| 6 | Android Studio | 3.2 GB | Last opened 30 Jul. Uninstall by moving it to the Trash. Its SDK in `~/Library/Android/sdk` is separate and stays. |
+
+End with the total and the question, as its own paragraph:
+
+> Deleting all the safe items frees about 70 GB. Reply with the numbers to delete, e.g. "1, 2, 3".
+
+What each column must say:
+
+- **Item**: name the exact thing, never a category alone. Give versions ("iOS 17.0, 17.2"), the file or folder name, and the path in backticks (shortened with `~`). When one row groups several things, list each with its own size ("JetBrains 18 GB, npm 5.6 GB, Gradle 7.3 GB").
+- **Size**: the space it takes on disk now. Use `~` when it is an estimate.
+- **Notes**, two parts:
+  1. **Why it is safe or why it is the user's call**, with the evidence you checked ("no simulators use them", "your phone runs 27.2.1", "modified 10 Sep", "last opened 30 Jul").
+  2. **What stays and what happens afterwards**: what you are deliberately keeping ("iOS 18.2 and 26.5 stay", "volumes are not touched"), and the cost ("the next build will be slower", "re-downloaded on the next install", "gone for good").
+  Add any condition that must hold first ("only while no build is running", "close the IDE first").
+
+Rules for the report:
+
 - **Safe** means regenerated automatically or provably unused. Everything personal, irreplaceable, or that you are unsure about goes under **Your call**.
 - Programs are only ever offered for uninstall, never as folders to delete.
-- A file's date does not tell you whether it is used for virtual disks and VM images (`Docker.raw`, `*.vhdx`, `*.qcow2`, UTM/Parallels/VMware bundles, Android emulator images): their modified date often stays old while they are in use. Check the tool itself before calling one unused (`docker ps -a` / `docker system df`, `wsl -l -v`, the VM app). If you cannot check, say so and do not guess an age.
-- Leave out anything under 100 MB unless the user asked for detail.
-- Mention items you checked and are leaving alone on purpose (databases, Docker volumes, system files) in one short line so the user knows they were not missed.
-- End with the total that the safe group would free, and the question.
+- A file's date does not tell you whether it is used for virtual disks and VM images (`Docker.raw`, `*.vhdx`, `*.qcow2`, UTM/Parallels/VMware bundles, Android emulator images): their modified date often stays old while they are in use. Check the tool itself before calling one unused (`docker ps -a` / `docker system df`, `wsl -l -v`, the VM app). If you cannot check, say so in the Notes and do not guess an age.
+- Leave out anything under 100 MB unless the user asked for detail. Skip a group whose table would be empty.
+- After the tables, list in one or two lines what you checked and are leaving alone on purpose (databases, Docker volumes, system files), so the user knows they were not missed.
+- If some checks could not run (a command was blocked, no admin rights), say which, and which rows that affects.
 
 Then stop and wait. Do not delete anything in the same turn as the report.
 

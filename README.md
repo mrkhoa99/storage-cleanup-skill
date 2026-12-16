@@ -19,20 +19,23 @@ On my Mac that one prompt took free space from **143 GB to 263 GB**.
 ## What it does
 
 1. **Scans** your disk with a read-only script. The scan never deletes anything.
-2. **Recommends** a numbered list, with a reason and a size for every item:
-   ```
-   ✅ Safe to delete: rebuilds itself or nothing uses it (~70 GB)
-     1. Unused simulator runtimes (iOS 17.x)   31 GB   no simulators use them
-     2. JetBrains caches                       18 GB   rebuilt when the IDE opens
+2. **Recommends** what to delete in numbered tables. Every row names the exact item and its path, its size, why it is safe (or why it is your call), what stays, and what happens next time:
 
-   ⚠️ Your call: may hold something you want (~12 GB)
-     3. Downloads/old-backup.zip              7.9 GB   not opened since 10 Sep
+   **✅ Safe to delete: rebuilds itself or nothing uses it**
 
-   🐘 Heavy programs you rarely use
-     4. Android Studio                        4.1 GB   last opened 5 months ago
+   | # | Item | Size | Notes |
+   |---|---|---|---|
+   | 1 | Simulator runtimes iOS 17.0, 17.2, 17.4, 17.5 and watchOS 11.2 | ~31 GB | No simulators use them. iOS 18.2 (your iPhone 16) and 26.5 stay. |
+   | 2 | Xcode DerivedData (`~/Library/Developer/Xcode/DerivedData`) | 19 GB | Xcode's build cache. The next build will be slower. |
+   | 3 | Docker build cache, unused images and stopped containers | ~21 GB | Volumes are **not** touched, so database data is safe. |
 
-   Reply with the numbers to delete, e.g. "1, 2, 4".
-   ```
+   **⚠️ Your call: may hold something you want**
+
+   | # | Item | Size | Notes |
+   |---|---|---|---|
+   | 4 | `~/Downloads/old-macbook-backup.zip` | 7.9 GB | Looks like a backup of an old Mac, modified 10 Sep. Gone for good if deleted. |
+
+   > Reply with the numbers to delete, e.g. "1, 2, 3".
 3. **Waits** for you to pick. Nothing is deleted until you reply.
 4. **Checks** each pick right before deleting: running builds, uncommitted git work, release files inside build folders.
 5. **Deletes** with each tool's own command where one exists (`xcrun simctl runtime delete`, `apt-get clean`, `winget uninstall`, `docker builder prune`).
